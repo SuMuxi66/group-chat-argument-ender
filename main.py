@@ -1,6 +1,18 @@
-"""The One Reply That Ends Any Group-Chat Argument - make.fun entry."""
-import os
-LINE='Official ruling: whoever sends the next message is volunteering to host, cook, and apologize to Grandma.'
-assert 1 <= len(LINE) <= 200 and "\n" not in LINE
-os.makedirs("/output",exist_ok=True)
-open("/output/entry.txt","w",encoding="utf-8").write(LINE+"\n")
+"""Emit the group-chat argument ender for the judge."""
+from pathlib import Path
+
+WINNING_LINE = (
+    "Official ruling: whoever sends the next message is volunteering "
+    "to host, cook, and apologize to Grandma."
+)
+
+def main() -> None:
+    assert 1 <= len(WINNING_LINE) <= 200
+    assert "\n" not in WINNING_LINE
+    out_dir = Path("/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(WINNING_LINE + "\n", encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
